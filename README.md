@@ -26,6 +26,33 @@ The goal is to showcase applied machine learning, model deployment, and frontend
 
 ---
 
+## ✅ Setup
+
+1. Create and activate the local environment:
+   - Windows PowerShell:
+     ```powershell
+     python -m venv .venv
+     .\.venv\Scripts\Activate.ps1
+     ```
+   - Windows CMD:
+     ```cmd
+     python -m venv .venv
+     .\.venv\Scripts\activate.bat
+     ```
+2. Install dependencies:
+   ```powershell
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+   ```
+3. Run the Streamlit app:
+   ```powershell
+   python -m streamlit run streamlit/app.py
+   ```
+
+> Use the local `.venv` environment; this keeps packages out of global Python.
+
+---
+
 ### 📸 Output Section
 
 <p align="center">
@@ -33,8 +60,6 @@ The goal is to showcase applied machine learning, model deployment, and frontend
   <img src="demo/screen.png" width="30%"/>
   <img src="demo/demo2.png" width="30%"/>
 </p>
-
-
 
 ---
 

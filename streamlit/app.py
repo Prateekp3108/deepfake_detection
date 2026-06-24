@@ -6,9 +6,18 @@ import io
 import tensorflow as tf
 import time
 import os
+from pathlib import Path
+
+# Resolve paths relative to this script
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "my_model.keras"
 
 # Load model
-model = tf.keras.models.load_model('my_model.keras')
+@st.cache_resource
+def load_model():
+    return tf.keras.models.load_model(MODEL_PATH, compile=False)
+
+model = load_model()
 
 # ---------- Video Prediction ----------
 def img_pred(video_path, model, batch_size=5):
@@ -94,7 +103,7 @@ def main():
         video_file = st.file_uploader("Choose a video file", type=["mp4", "mov", "avi"])
 
         if video_file:
-            uploaded_video_path = "uploaded_video.mp4"
+            uploaded_video_path = str(BASE_DIR / "uploaded_video.mp4")
 
             if os.path.exists(uploaded_video_path):
                 os.remove(uploaded_video_path)
@@ -137,7 +146,7 @@ def main():
             # Show image in center using 1:2:1 layout
             col1, col2, col3 = st.columns([1, 2, 1])
             with col2:
-                st.image(img, caption='Uploaded Image', use_column_width=True)
+                st.image(img, caption='Uploaded Image', width=400)
 
             st.markdown(f"**File:** {image_file.name}")
 
